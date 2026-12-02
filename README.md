@@ -1,7 +1,25 @@
 # AI 编程上下文工程（Context Engineering）实战速查手册
 
 > [!TIP]
-> 这份手册是你个人 AI 编程工作流的“总说明书”。以后忘记某条规范该放哪、怎么跨软件同步、或者规则越写越乱时，回来对照这一页即可。
+> 这份手册是你个人 AI 编程工作流的“日常使用说明书”。忘了怎么加规则、怎么开新项目、或者手滑误删怎么办时，直接看最前面的 **“日常怎么用”** 即可。
+
+---
+
+## 零、日常怎么用？（4 个最高频场景，照着做就行）
+
+你现在这套 `C:\Users\shubin\ai-config` 已经全部打通，平时几乎不用自己折腾命令：
+
+1. **想新增或修改一条全局规则（如写代码的习惯）**
+   - 直接在**任意软件、任意新对话**里对 AI 说：“帮我把这条习惯加进 `ai-config` 全局规则”。
+   - AI 会自动找到 `C:\Users\shubin\ai-config\rules\` 改原件 → 跑 `sync.ps1` 同步给 Cursor/Codex → `git commit` 存档。
+   - 如果你自己手动改了 `rules\` 里的文件，记得在终端运行一次 `powershell -ExecutionPolicy Bypass -File C:\Users\shubin\ai-config\sync.ps1`（Antigravity 是直连不用跑，Cursor/Codex 需要跑一次）。
+2. **想新增或修改一个 Skill（按需调用的专项流程）**
+   - 在 `C:\Users\shubin\ai-config\skills\技能名\SKILL.md` 新建或修改（或直接让 AI 帮你建）。
+   - 因为 Antigravity、Cursor、`.agents` 全部通过目录联接直连这里，**改完即刻全端生效，不用跑脚本**。
+3. **新开一个 Python 代码项目时**
+   - 把 `C:\Users\shubin\ai-config\templates\` 里的 `AGENTS.md` 和 `pyproject.toml` 复制到新项目根目录，填入该项目的运行/测试命令即可。
+4. **手滑误删或改乱了怎么办**
+   - 本目录已经是 Git 仓库！直接对 AI 说“帮我把 `ai-config` 用 Git 恢复到上一版”，1 秒钟就能时光倒流。
 
 ---
 
@@ -73,17 +91,23 @@ flowchart TD
 
 ## 四、跨工具统一管理（Antigravity + Cursor + Codex）
 
-你当前电脑上各工具的配置文件位置对照如下：
+你当前电脑上各工具已全部打通至 `C:\Users\shubin\ai-config`（Git 仓库），具体连接方式如下：
 
-- **Cursor**：
-  - 全局规则：[python-docstrings.mdc](file:///C:/Users/shubin/.cursor/rules/python-docstrings.mdc)（目前质量很高，可作为后续统一蓝本）
-  - 自定义 Skill：`C:\Users\shubin\.cursor\skills\`
+- **唯一原件库（只改这里）**：`C:\Users\shubin\ai-config\`
+  - 全局规则：`rules\`（含 `python-docstrings.md` 和自指路标 `ai-config-ssot.md`）
+  - 通用技能：`skills\`（含 `english-learning\SKILL.md`）
+  - 项目模板：`templates\`（`AGENTS.md`、`pyproject.toml`）
+  - 同步脚本：[sync.ps1](file:///C:/Users/shubin/ai-config/sync.ps1)
 - **Antigravity**：
-  - 全局自定义规则目录：`C:\Users\shubin\.gemini\config\rules\`
-  - 插件规则示例：[AGENTS.md](file:///C:/Users/shubin/.gemini/config/plugins/global-response-format/rules/AGENTS.md)
-- **Codex**：
-  - 全局规则：[AGENTS.md](file:///C:/Users/shubin/.codex/AGENTS.md)（目前为空，待接入）
-- **通用 Skill 目录**：`C:\Users\shubin\.agents\skills\`
+  - `C:\Users\shubin\.gemini\config\rules\` → **目录联接**直连 `ai-config\rules\`（实时生效）
+  - `C:\Users\shubin\.gemini\config\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
+  - 独立排版插件：[AGENTS.md](file:///C:/Users/shubin/.gemini/config/plugins/global-response-format/rules/AGENTS.md)
+- **Cursor**：
+  - `C:\Users\shubin\.cursor\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
+  - `C:\Users\shubin\.cursor\rules\*.mdc` → 由 `sync.ps1` 自动加头部生成
+- **Codex & 通用目录**：
+  - `C:\Users\shubin\.codex\AGENTS.md` → 由 `sync.ps1` 自动合并生成
+  - `C:\Users\shubin\.agents\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
 
 ### 跨工具不乱的 3 个原则
 
