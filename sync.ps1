@@ -1,4 +1,4 @@
-﻿# sync.ps1 - distribute ai-config to each AI tool. Safe to run repeatedly.
+# sync.ps1 - distribute ai-config to each AI tool. Safe to run repeatedly.
 # Needs NO admin rights (uses directory junctions + generated files).
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot

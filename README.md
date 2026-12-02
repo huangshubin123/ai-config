@@ -9,16 +9,13 @@
 
 你现在这套 `C:\Users\shubin\ai-config` 已经全部打通，平时几乎不用自己折腾命令：
 
-1. **想新增或修改一条全局规则（如写代码的习惯）**
-   - 直接在**任意软件、任意新对话**里对 AI 说：“帮我把这条习惯加进 `ai-config` 全局规则”。
-   - AI 会自动找到 `C:\Users\shubin\ai-config\rules\` 改原件 → 跑 `sync.ps1` 同步给 Cursor/Codex → `git commit` 存档。
-   - 如果你自己手动改了 `rules\` 里的文件，记得在终端运行一次 `powershell -ExecutionPolicy Bypass -File C:\Users\shubin\ai-config\sync.ps1`（Antigravity 是直连不用跑，Cursor/Codex 需要跑一次）。
-2. **想新增或修改一个 Skill（按需调用的专项流程）**
-   - 在 `C:\Users\shubin\ai-config\skills\技能名\SKILL.md` 新建或修改（或直接让 AI 帮你建）。
-   - 因为 Antigravity、Cursor、`.agents` 全部通过目录联接直连这里，**改完即刻全端生效，不用跑脚本**。
-3. **新开一个 Python 代码项目时**
-   - 把 `C:\Users\shubin\ai-config\templates\` 里的 `AGENTS.md` 和 `pyproject.toml` 复制到新项目根目录，填入该项目的运行/测试命令即可。
-4. **手滑误删或改乱了怎么办**
+1. **想新增或修改一条全局规则 / Skill**
+   - 直接在**任意软件、任意新对话**里喊 `/manage-ai-config`（或说“帮我把这条习惯加进全局规则”）。
+   - AI 会自动按标准修改 `C:\Users\shubin\ai-config\` 原件 → 跑 `sync.ps1` 同步三端 → 自测验证 → `git commit` 存档。
+2. **新开一个 Python 代码项目时**
+   - 打开新项目文件夹后，直接喊 `/init-python-project`（或说“帮我初始化这个新项目”）。
+   - AI 会自动把 `templates\` 里的 `AGENTS.md` 和 `pyproject.toml`（Ruff 配置）落盘并配好编辑器格式化，最后自己跑 `python -m ruff check .` 验证通过。
+3. **手滑误删或改乱了怎么办**
    - 本目录已经是 Git 仓库！直接对 AI 说“帮我把 `ai-config` 用 Git 恢复到上一版”，1 秒钟就能时光倒流。
 
 ---
