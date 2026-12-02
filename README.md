@@ -1,17 +1,29 @@
-# AI 编程上下文工程（Context Engineering）实战速查手册
+# AI 编程上下文工程（Context Engineering）实战速查手册与配置模板
 
 > [!TIP]
-> 这份手册是你个人 AI 编程工作流的“日常使用说明书”。忘了怎么加规则、怎么开新项目、或者手滑误删怎么办时，直接看最前面的 **“日常怎么用”** 即可。
+> 这是一个 **Windows 免管理员权限、零第三方依赖、跨 Antigravity / Cursor / Codex 的个人 AI 上下文配置中心（SSOT）**，内含全套通用规则、按需技能（Skills）、中文适配 Ruff 项目模板与一键同步脚本。
+
+## ⚡ 30 秒快速上手（给克隆本仓库的朋友）
+
+```powershell
+# 1. 克隆到你的用户主目录
+git clone https://github.com/huangshubin123/ai-config.git "$env:USERPROFILE\ai-config"
+
+# 2. 一键同步到 Antigravity、Cursor、Codex（无需管理员权限）
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\ai-config\sync.ps1"
+```
+
+> 同步完成后，重启或新开对话即可在各软件里直接生效；按需删改 `rules/` 与 `skills/` 里的内容，打造成你自己的个人配置库！
 
 ---
 
-## 零、日常怎么用？（4 个最高频场景，照着做就行）
+## 零、日常怎么用？（3 个最高频场景，照着做就行）
 
-你现在这套 `C:\Users\shubin\ai-config` 已经全部打通，平时几乎不用自己折腾命令：
+配置打通后，平时几乎不用自己折腾命令：
 
 1. **想新增或修改一条全局规则 / Skill**
    - 直接在**任意软件、任意新对话**里喊 `/manage-ai-config`（或说“帮我把这条习惯加进全局规则”）。
-   - AI 会自动按标准修改 `C:\Users\shubin\ai-config\` 原件 → 跑 `sync.ps1` 同步三端 → 自测验证 → `git commit` 存档。
+   - AI 会自动按标准修改 `%USERPROFILE%\ai-config\` 原件 → 跑 `sync.ps1` 同步三端 → 自测验证 → `git commit` 存档。
 2. **新开一个 Python 代码项目时**
    - 打开新项目文件夹后，直接喊 `/init-python-project`（或说“帮我初始化这个新项目”）。
    - AI 会自动把 `templates\` 里的 `AGENTS.md` 和 `pyproject.toml`（Ruff 配置）落盘并配好编辑器格式化，最后自己跑 `python -m ruff check .` 验证通过。
@@ -88,22 +100,22 @@ flowchart TD
 
 ## 四、跨工具统一管理（Antigravity + Cursor + Codex）
 
-你当前电脑上各工具已全部打通至 `C:\Users\shubin\ai-config`（Git 仓库），具体连接方式如下：
+各工具通过 `sync.ps1` 全部打通至 `%USERPROFILE%\ai-config`（Git 仓库），具体连接方式如下：
 
-- **唯一原件库（只改这里）**：`C:\Users\shubin\ai-config\`
-  - 全局规则：`rules\`（含 `python-docstrings.md` 和自指路标 `ai-config-ssot.md`）
-  - 通用技能：`skills\`（含 `english-learning\SKILL.md`）
-  - 项目模板：`templates\`（`AGENTS.md`、`pyproject.toml`）
-  - 同步脚本：[sync.ps1](file:///C:/Users/shubin/ai-config/sync.ps1)
+- **唯一原件库（只改这里）**：`%USERPROFILE%\ai-config\`
+  - 全局规则：[rules/](./rules/)（含 `python-docstrings.md`、`python-readability.md`、`collaboration.md`、`response-format.md`、`ai-config-ssot.md`）
+  - 通用技能：[skills/](./skills/)（含 `english-learning`、`init-python-project`、`manage-ai-config`）
+  - 项目模板：[templates/](./templates/)（`AGENTS.md`、`pyproject.toml`）
+  - 同步脚本：[sync.ps1](./sync.ps1)
 - **Antigravity**：
-  - `C:\Users\shubin\.gemini\config\plugins\ai-config\rules\AGENTS.md` → 由 `sync.ps1` 自动合并生成（官方本地插件格式，自动加载全局规则）
-  - Skills → 直接自动读取通用目录 `C:\Users\shubin\.agents\skills\`（单份加载，不重复）
+  - `%USERPROFILE%\.gemini\config\plugins\ai-config\rules\AGENTS.md` → 由 `sync.ps1` 自动合并生成（官方本地插件格式，自动加载全局规则）
+  - Skills → 直接自动读取通用目录 `%USERPROFILE%\.agents\skills\`（单份加载，不重复）
 - **Cursor**：
-  - `C:\Users\shubin\.cursor\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
-  - `C:\Users\shubin\.cursor\rules\*.mdc` → 由 `sync.ps1` 自动加头部生成
+  - `%USERPROFILE%\.cursor\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
+  - `%USERPROFILE%\.cursor\rules\*.mdc` → 由 `sync.ps1` 自动加头部生成
 - **Codex & 通用目录**：
-  - `C:\Users\shubin\.codex\AGENTS.md` → 由 `sync.ps1` 自动合并生成
-  - `C:\Users\shubin\.agents\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
+  - `%USERPROFILE%\.codex\AGENTS.md` → 由 `sync.ps1` 自动合并生成
+  - `%USERPROFILE%\.agents\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
 
 ### 跨工具不乱的 3 个原则
 
