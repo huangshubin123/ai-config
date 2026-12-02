@@ -7,11 +7,11 @@
 
 ## 2. 目录分工与当前同步机制
 - `rules/`：全局常驻通用规则（纯 Markdown）。
-  - Antigravity：`C:\Users\shubin\.gemini\config\rules` 已通过 **目录联接（Junction）** 直连本目录。
+  - Antigravity：`sync.ps1` 自动打包到本地插件 `C:\Users\shubin\.gemini\config\plugins\ai-config\rules\AGENTS.md`（合并全部规则）。
   - Cursor：`sync.ps1` 自动加 `.mdc` 头部并生成到 `C:\Users\shubin\.cursor\rules\`。
   - Codex：`sync.ps1` 自动合并写入 `C:\Users\shubin\.codex\AGENTS.md`。
 - `skills/`：跨工具通用技能（每个技能一个子目录，内含 `SKILL.md`）。
-  - `.agents\skills`、`.cursor\skills`、`.gemini\config\skills` 均已通过 **目录联接（Junction）** 直连本目录，改动实时生效。
+  - `.agents\skills`、`.cursor\skills`、`.gemini\config\plugins\ai-config\skills` 均已通过 **目录联接（Junction）** 直连本目录，改动实时生效。
 - `templates/`：新建项目时复制复用的项目级模板（`AGENTS.md`、`pyproject.toml`）。
 - `sync.ps1`：一键同步脚本（无需管理员权限，可重复执行）。
 

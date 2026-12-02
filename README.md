@@ -99,9 +99,8 @@ flowchart TD
   - 项目模板：`templates\`（`AGENTS.md`、`pyproject.toml`）
   - 同步脚本：[sync.ps1](file:///C:/Users/shubin/ai-config/sync.ps1)
 - **Antigravity**：
-  - `C:\Users\shubin\.gemini\config\rules\` → **目录联接**直连 `ai-config\rules\`（实时生效）
-  - `C:\Users\shubin\.gemini\config\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
-  - 独立排版插件：[AGENTS.md](file:///C:/Users/shubin/.gemini/config/plugins/global-response-format/rules/AGENTS.md)
+  - `C:\Users\shubin\.gemini\config\plugins\ai-config\rules\AGENTS.md` → 由 `sync.ps1` 自动合并生成（官方本地插件格式，自动加载）
+  - `C:\Users\shubin\.gemini\config\plugins\ai-config\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
 - **Cursor**：
   - `C:\Users\shubin\.cursor\skills\` → **目录联接**直连 `ai-config\skills\`（实时生效）
   - `C:\Users\shubin\.cursor\rules\*.mdc` → 由 `sync.ps1` 自动加头部生成
