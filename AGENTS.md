@@ -11,7 +11,7 @@
   - Cursor：`sync.ps1` 自动加 `.mdc` 头部并生成到 `C:\Users\shubin\.cursor\rules\`。
   - Codex：`sync.ps1` 自动合并写入 `C:\Users\shubin\.codex\AGENTS.md`。
 - `skills/`：跨工具通用技能（每个技能一个子目录，内含 `SKILL.md`）。
-  - `.agents\skills`、`.cursor\skills`、`.gemini\config\plugins\ai-config\skills` 均已通过 **目录联接（Junction）** 直连本目录，改动实时生效。
+  - `.agents\skills`（Antigravity 与 Codex 自动读取）与 `.cursor\skills`（Cursor 读取）均已通过 **目录联接（Junction）** 直连本目录，改动实时生效。不要在 Antigravity 插件目录内重复联接 `skills`，以免界面显示两份。
 - `templates/`：新建项目时复制复用的项目级模板（`AGENTS.md`、`pyproject.toml`）。
 - `sync.ps1`：一键同步脚本（无需管理员权限，可重复执行）。
 

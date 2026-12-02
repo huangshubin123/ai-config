@@ -1,4 +1,4 @@
-# sync.ps1 - distribute ai-config to each AI tool. Safe to run repeatedly.
+﻿# sync.ps1 - distribute ai-config to each AI tool. Safe to run repeatedly.
 # Needs NO admin rights (uses directory junctions + generated files).
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -47,8 +47,14 @@ $pluginJson = @"
 "@
 [IO.File]::WriteAllText("$agyPlugin\plugin.json", $pluginJson + "`n", $utf8)
 [IO.File]::WriteAllText("$agyPlugin\rules\AGENTS.md", $merged, $utf8)
-Ensure-Junction -Dst "$agyPlugin\skills" -Src "$root\skills"
-Write-Output "GEN  antigravity plugin: $agyPlugin (rules/AGENTS.md + skills)"
+# Note: Antigravity already loads ~/.agents/skills globally, so do NOT junction skills inside the plugin (avoids duplicate skills in UI).
+$dupSkills = "$agyPlugin\skills"
+$dupItem = Get-Item $dupSkills -Force -ErrorAction SilentlyContinue
+if ($dupItem -and $dupItem.LinkType -eq 'Junction') {
+    [IO.Directory]::Delete($dupSkills)
+    Write-Output "REMOVED duplicate plugin skills junction: $dupSkills"
+}
+Write-Output "GEN  antigravity plugin: $agyPlugin (rules/AGENTS.md)"
 
 # 3) Cursor rules: generate .mdc (frontmatter + original body)
 if (-not (Test-Path "$HOME\.cursor\rules")) { New-Item -ItemType Directory -Path "$HOME\.cursor\rules" -Force | Out-Null }
