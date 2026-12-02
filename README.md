@@ -43,42 +43,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\ai-config\
 
 ## 二、全景架构图
 
-```mermaid
-flowchart TD
-    subgraph S1["1. 唯一原件仓库（SSOT）"]
-        Repo["ai-config\nGit 原件库"]
-        GlobalRule["rules/\n全局规则"]
-        SkillsPool["skills/\n通用技能"]
-        Repo --> GlobalRule
-        Repo --> SkillsPool
-    end
-
-    Sync["sync.ps1\n目录联接 + 格式生成"]
-    GlobalRule --> Sync
-    SkillsPool --> Sync
-
-    subgraph S2["2. 多端自动生效"]
-        AGY["Antigravity\n插件 + .agents"]
-        Cursor["Cursor\n.cursor 目录"]
-        Codex["Codex\n.codex 目录"]
-    end
-
-    Sync --> AGY
-    Sync --> Cursor
-    Sync --> Codex
-
-    subgraph S3["3. 项目开发三道关卡"]
-        Always["第一关：常驻规则\n全局 + 项目 AGENTS.md"]
-        OnDemand["第二关：按需技能\n匹配加载 SKILL.md"]
-        Linter["第三关：硬性兜底\nRuff 自动检查报错"]
-        Always --> OnDemand --> Linter
-        Linter -->|"不合规打回重改"| Always
-    end
-
-    AGY --> Always
-    Cursor --> Always
-    Codex --> Always
-```
+![AI 编程上下文工程全景架构图](./assets/architecture.svg)
 
 ---
 
