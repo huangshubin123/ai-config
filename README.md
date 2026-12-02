@@ -45,39 +45,39 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\ai-config\
 
 ```mermaid
 flowchart TD
-    subgraph S1["1. 唯一原件仓库（只改这里）"]
-        Repo["个人配置仓库：ai-config"]
-        GlobalRule["全局通用规则（如 Python docstring 规范）"]
-        SkillsPool["通用 Skill 库（如 english-learning）"]
+    subgraph S1["1. 唯一原件仓库（SSOT）"]
+        Repo["ai-config\nGit 原件库"]
+        GlobalRule["rules/\n全局规则"]
+        SkillsPool["skills/\n通用技能"]
         Repo --> GlobalRule
         Repo --> SkillsPool
     end
 
-    subgraph S2["2. 自动分发 / 软链接（一处修改，三端生效）"]
-        AGY["Antigravity（.gemini 目录）"]
-        Codex["Codex（.codex 目录）"]
-        Cursor["Cursor（.cursor 目录）"]
+    Sync["sync.ps1\n目录联接 + 格式生成"]
+    GlobalRule --> Sync
+    SkillsPool --> Sync
+
+    subgraph S2["2. 多端自动生效"]
+        AGY["Antigravity\n插件 + .agents"]
+        Cursor["Cursor\n.cursor 目录"]
+        Codex["Codex\n.codex 目录"]
     end
 
-    GlobalRule -->|"同步或链接"| AGY
-    GlobalRule -->|"同步或链接"| Codex
-    GlobalRule -->|"同步或链接"| Cursor
-    SkillsPool -->|"同步或链接"| AGY
-    SkillsPool -->|"同步或链接"| Codex
-    SkillsPool -->|"同步或链接"| Cursor
+    Sync --> AGY
+    Sync --> Cursor
+    Sync --> Codex
 
-    subgraph S3["3. 进入项目干活时的三道关卡"]
-        Always["第一关：常驻层（全局规则 + 项目 AGENTS.md）"]
-        OnDemand["第二关：按需层（匹配任务时才加载 SKILL.md）"]
-        Linter["第三关：兜底层（Ruff / Linter 自动检查报错）"]
-        Always -->|"开始写代码"| OnDemand
-        OnDemand -->|"代码写完后"| Linter
-        Linter -->|"不合规打回让 AI 重改"| Always
+    subgraph S3["3. 项目开发三道关卡"]
+        Always["第一关：常驻规则\n全局 + 项目 AGENTS.md"]
+        OnDemand["第二关：按需技能\n匹配加载 SKILL.md"]
+        Linter["第三关：硬性兜底\nRuff 自动检查报错"]
+        Always --> OnDemand --> Linter
+        Linter -->|"不合规打回重改"| Always
     end
 
     AGY --> Always
-    Codex --> Always
     Cursor --> Always
+    Codex --> Always
 ```
 
 ---
